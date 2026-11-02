@@ -55,7 +55,7 @@
       # zoom-us
       inkscape
       thunderbird
-      # zotero # TODO
+      zotero
       #musescore
       wireguard-tools
       anki
@@ -94,7 +94,9 @@
   nixpkgs = {
     config = {
       permittedInsecurePackages = [
-        "zotero-6.0.27"
+        # Zotero 10 ships a prebuilt Firefox ESR 140, which is EOL.
+        # Replace this string when nixpkgs bumps the Firefox ESR version.
+        "firefox-esr-140-bin-unwrapped-140.17.0esr"
       ];
     };
   };

@@ -10,6 +10,7 @@ in {
       packages = with pkgs; [
         # TODO: lshw-gui conflicts with lshw
         pdftk
+        poppler-utils # Deepseek prefers to use poppler-utils
         gthumb
         distrobox
         yt-dlp

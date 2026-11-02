@@ -21,6 +21,11 @@
       "clock"
       "tray"
     ];
+    "hyprland/workspaces" = {
+      # Switch workspaces by scrolling anywhere on the bar.
+      # Clicking a workspace number is handled by the module itself.
+      enable-bar-scroll = true;
+    };
     idle_inhibitor = {
       format = "{icon}";
       format-icons = {

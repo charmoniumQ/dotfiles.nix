@@ -1,4 +1,24 @@
-{ pkgs, config, lib, ... }@inputs: {
+{ pkgs, config, lib, ... }@inputs:
+let
+  # Waybar 0.15.0 speaks Hyprland's old text-based IPC protocol for
+  # workspace clicks/scroll. Hyprland >= 0.54 (Lua config) rejects it,
+  # so those actions do nothing. The fix is merged upstream but not in
+  # a release yet: https://github.com/Alexays/Waybar/issues/5301
+  waybar = lib.warnIf (lib.versionAtLeast pkgs.waybar.version "0.16")
+    "nixpkgs waybar now supports Hyprland's Lua IPC; remove the custom build in lib/hyprland.nix"
+    ((pkgs.waybar.override { cavaSupport = false; }).overrideAttrs (old: {
+      version = "0.15.0-unstable-2026-10-19";
+      src = pkgs.fetchFromGitHub {
+        owner = "Alexays";
+        repo = "Waybar";
+        rev = "c15ec02ede4343592a59eb5c2ff4443c9c045f7c";
+        hash = "sha256-mBDWjeeIuFfDZQuBxHu+EpbJ+GMbbSxpRz0WVM2N+ZI=";
+      };
+      mesonFlags = old.mesonFlags ++ [ "-Dwwan=disabled" ];
+      # The binary still reports 0.15.0, which fails versionCheckPhase.
+      doInstallCheck = false;
+    }));
+in {
   imports = [
     ./hyprland/autostarts.nix
     ./hyprland/hyprshade.nix
@@ -79,6 +99,7 @@
   programs = lib.attrsets.optionalAttrs config.desktop.enable {
     waybar = {
       enable = true;
+      package = waybar;
       systemd = {
         enable = true;
       };

@@ -188,12 +188,8 @@
         rustworkx
 
         # Data analysis
-        # (numpyro.override {
-        #   dm-haiku = pypkgs.dm-haiku.overridePythonAttrs {
-        #     disabled = false;
-        #   };
-        # }) # TODO
-        #arviz # TODO
+        #numpyro # TODO
+        arviz
 
         # GIS
         geopandas
@@ -238,7 +234,7 @@
         # Plotting
         matplotlib
         bokeh
-        #(disablePytest holoviews) # TODO
+        #holoviews # TODO
         altair
         (disablePytest vega) # TODO
         vegafusion
@@ -246,18 +242,27 @@
         plotext
         plotille
         #hvplot # TODO
-        #panel # TODO
+        panel # TODO
+
+        # GIS
+        geopandas
+        shapely
+        cartopy
+        pyproj
+        osmium
+        #osmnx # TODO
 
         pyzotero
 
         # Language server
         mypy
         python-lsp-server
-        (disablePytest pylsp-mypy) # TODO
+        pylsp-mypy
         python-lsp-black
-        (disablePytest python-lsp-ruff) # TODO
+        python-lsp-ruff
         isort
         ruff
+        ty
         types-protobuf
         useful-types
         # nose2 # FIXME

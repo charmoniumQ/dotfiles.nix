@@ -11,6 +11,8 @@
       difftastic
       bat
 
+      gh
+
       # HTML
       pup
 
