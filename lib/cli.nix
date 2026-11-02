@@ -9,7 +9,11 @@
         bashInteractive
         uutils-coreutils-noprefix
         uutils-findutils
-        uutils-procps
+        #uutils-procps # Not POSIX consistent like LLM Agents want
+        procps # TODO: customize if we ever get on non-Linux
+        psmisc # TODO: customize if we ever get on non-Linux
+        #net-tools # superseded by uutils-coreutils
+        util-linux # TODO: customize if we ever get on non-Linux
         uutils-sed
         gnugrep
         gawk
