@@ -17,12 +17,10 @@
       pup
 
       # LLMs
-      opencode
-      gpt-cli
-      crush
-      ollama
-
-      typst
+      #opencode
+      #gpt-cli
+      #crush
+      #ollama
 
       # System tools
       google-cloud-sdk
@@ -40,10 +38,10 @@
       # proot
       # TODO: fix diffoscope
 
-       (ghc.withPackages (hsPkgs: with hsPkgs; [
-         shake
-         hlint
-       ]))
+       # (ghc.withPackages (hsPkgs: with hsPkgs; [
+       #   shake
+       #   hlint
+       # ])) # TODO: This builds from source
       codespell
       languagetool
 
@@ -83,7 +81,7 @@
 
       # Data queries
       duckdb # CLI can run SQL queries on XLSX, CSV, JSON, Parquet, ...
-      nail-parquet # instead of pqrs
+      #nail-parquet # instead of pqrs
       # TODO: https://github.com/sanspareilsmyn/parqv
 
       # Java tools

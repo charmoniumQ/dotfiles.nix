@@ -22,7 +22,7 @@ in {
 
         # Scanning
         # TODO: re-enable
-        (disableTests gscan2pdf)
+        #(disableTests gscan2pdf)
 
         tty-share
 

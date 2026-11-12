@@ -3,8 +3,10 @@
     home = {
       packages = with pkgs; [
         pkgs.pandoc
-        pkgs.texlive.combined.scheme-full
-        haskellPackages.pandoc-crossref
+        pkgs.texliveFull
+        # Good package, but 1GiB, and I use Typst these days.
+        #haskellPackages.pandoc-crossref
+        pkgs.typst
       ];
     };
   };

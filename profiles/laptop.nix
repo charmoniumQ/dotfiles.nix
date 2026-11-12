@@ -52,7 +52,7 @@
       };
     };
     packages = with pkgs; [
-      # zoom-us
+      zoom-us
       inkscape
       thunderbird
       zotero
@@ -69,7 +69,7 @@
       # pcsctools
       libreoffice
       # https://github.com/NixOS/nixpkgs/pull/577022
-      # audacity
+      audacity
       josm
       qgis
       gimp

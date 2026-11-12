@@ -74,8 +74,8 @@
 
       # Clang equivalents
       #TODO: clang conflicts with gcc. How to rename the package?
-      llvm
-      lldb
+      #llvm
+      #lldb
 
       # Nix tools
       alejandra
