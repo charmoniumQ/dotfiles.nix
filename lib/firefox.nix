@@ -71,7 +71,7 @@
               leechblock-ng
               link-cleaner
               old-reddit-redirect
-              bypass-paywalls-clean # rules for news-articles
+              #bypass-paywalls-clean # rules for news-articles
               # replace with remove-paywall?
               # https://addons.mozilla.org/en-US/firefox/addon/remove-paywall/
               unpaywall # for scholarly works

@@ -26,6 +26,7 @@
     ../lib/nixConf.nix
     ../lib/python.nix
     ../lib/starship.nix
+    #../lib/syncthing.nix
     ../lib/texlive.nix
     ../lib/xdg-ninja.nix
     ../lib/xonsh.nix
@@ -83,7 +84,7 @@
       keepassxc
       google-chrome
       tor-browser
-      remmina
+      #remmina
     ];
     file = {
       Zotero = {

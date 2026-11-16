@@ -17,7 +17,7 @@
       pup
 
       # LLMs
-      #opencode
+      opencode
       #gpt-cli
       #crush
       #ollama
