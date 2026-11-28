@@ -34,28 +34,28 @@
  vc
 
  :lang
- (cc +lsp)
- (clojure +lsp)
+ (cc +lsp +tree-sitter)
+ (clojure +lsp +tree-sitter)
  data
- emacs-lisp
+ (emacs-lisp +tree-sitter)
  ;ess
- (haskell +lsp)
- (json +lsp)
- (java +lsp)
- (javascript +lsp)
- (latex +latexmk +cdlatex +fold +lsp)
- (markdown +grip)
- nix
+ ;(haskell +lsp)
+ (json +lsp +tree-sitter)
+ (java +lsp +tree-sitter)
+ (javascript +lsp +tree-sitter)
+ (latex +latexmk +cdlatex +fold +lsp +tree-sitter)
+ (markdown +grip +tree-sitter)
+ (nix +tree-sitter)
  (org -noter +pretty)
- plantuml
- (python +lsp +poetry -pyenv)
+ (plantuml +tree-sitter)
+ (python +lsp +poetry -pyenv +tree-sitter)
  ;(racket +lsp)
- (rust +lsp)
+ (rust +lsp +tree-sitter)
  (rest)
- (sh +lsp)
- (yaml +lsp)
- web
- yaml
+ (sh +lsp +tree-sitter)
+ (yaml +lsp +tree-sitter)
+ (web +tree-sitter)
+ (yaml +tree-sitter)
 
  :os
  tty
@@ -64,6 +64,7 @@
  vterm
 
  :tools
+ tree-sitter
  direnv
  (docker +lsp
   editorconfig)
@@ -85,7 +86,7 @@
 
  :ui
  doom
- doom-dashboard
+ dashboard
  (emoji +unicode +github)
  hl-todo
  indent-guides

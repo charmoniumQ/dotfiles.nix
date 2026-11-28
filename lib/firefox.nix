@@ -10,6 +10,15 @@
   programs = lib.attrsets.optionalAttrs config.desktop.enable {
     firefox = {
       enable = true;
+      policies = {
+        DNSOverHTTPS = {
+          Enabled = true;
+          ExcludedDomains = [
+            "samgrayson.me"
+          ];
+          Fallback = true;
+        };
+      };
       configPath = "${config.xdg.configHome}/mozilla/firefox";
       profiles = {
         default = {

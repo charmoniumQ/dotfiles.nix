@@ -21,16 +21,17 @@ in {
         #qbz
 
         # Matrix client battle
-        # cinny-desktop
+        (nheko.override (super: {
+          olm = ignoreVulnerabilities super.olm;
+          mtxclient = super.mtxclient.override (super: {
+            olm = ignoreVulnerabilities super.olm;
+          });
+        }))
+        # cinny-desktop # no threads
         # fluffychat
-        element-desktop
-        signal-desktop
-        # (nheko.override (super: {
-        #   olm = ignoreVulnerabilities super.olm;
-        #   mtxclient = super.mtxclient.override (super: {
-        #     olm = ignoreVulnerabilities super.olm;
-        #   });
-        # }))
+        #element-desktop # resource hog
+
+        signal-desktop # needed to attach files, sometimes
 
         # Fixes Warning: qt.qpa.plugin: Could not find the Qt platform plugin "wayland" in ""
         qt5.qtwayland
@@ -57,6 +58,7 @@ in {
         noto-fonts-monochrome-emoji
         roboto
         roboto-slab
+        symbola
         ubuntu-sans
         ubuntu-sans-mono
         ubuntu-classic
@@ -66,6 +68,7 @@ in {
         nerd-fonts.im-writing
         nerd-fonts.inconsolata
         nerd-fonts.roboto-mono
+        #nerd-fonts.symbols
         nerd-fonts.ubuntu
         nerd-fonts.ubuntu-sans
         nerd-fonts.ubuntu-mono

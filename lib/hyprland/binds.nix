@@ -14,7 +14,7 @@ in [
   (bind "SUPER + V" (exec ["${pkgs.cliphist}/bin/cliphist list | ${pkgs.rofi}/bin/rofi -dmenu | ${pkgs.cliphist}/bin/cliphist decode | ${pkgs.wl-clipboard}/bin/wl-copy"]))
   (bind "SUPER + L" (exec ["lock"]))
 
-  (bind "SUPER + Q" (lua "hl.dsp.window.kill()"))
+  (bind "SUPER + Q" (lua "hl.dsp.window.close()"))
   (bind "SUPER + SHIFT + Q" (lua "hl.dsp.exit()"))
   (bind "SUPER + F" (lua "hl.dsp.window.fullscreen()"))
   (bind "SUPER + G" (lua ''hl.dsp.window.float({ action = "toggle" })''))

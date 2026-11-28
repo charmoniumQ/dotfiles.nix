@@ -49,6 +49,7 @@
       # For experimentation, it's nice to have a default version installed
       cargo
       rustc
+      rust-analyzer
 
       # Data munging
       sqlite

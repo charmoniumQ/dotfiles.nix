@@ -19,9 +19,6 @@
 
 (package! typst-ts-mode :recipe (:host codeberg :repo "meow_king/typst-ts-mode"))
 
-(package! haskell-mode)
-(package! lsp-haskell)
-
 (package! direnv)
 
 (package! string-inflection)

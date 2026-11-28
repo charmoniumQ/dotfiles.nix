@@ -53,6 +53,7 @@
       # ditaa
 
       # JS tools
+      js-beautify # needed for emacs web mode
       nodejs
       yarn-berry
       playwright
@@ -85,9 +86,11 @@
       # TODO: https://github.com/sanspareilsmyn/parqv
 
       # Java tools
-      # jdk
+      jdk
       # maven
       # gradle
+
+      go-grip # needed for emacs markdown
 
       # VCS
       git-machete

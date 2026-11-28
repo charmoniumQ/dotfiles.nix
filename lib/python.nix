@@ -5,46 +5,7 @@
   system,
   ...
 }: let
-  python = pkgs.python314.override {
-    packageOverrides = self: super: {
-      panel = super.panel.overridePythonAttrs (old: {
-        # nixpkgs ships bokeh 3.10, which panel 1.9.4 does not support yet.
-        version = "1.10.0";
-        src = pkgs.fetchPypi {
-          pname = "panel";
-          version = "1.10.0";
-          format = "wheel";
-          dist = "py3";
-          python = "py3";
-          hash = "sha256-Fcnyu1hWep42oiOWyzh3bfd+sMxSzZqZzrt4QksDY8A=";
-        };
-        propagatedBuildInputs = (old.propagatedBuildInputs or []) ++ [
-          self.nh3
-          (self.buildPythonPackage rec {
-            pname = "panel-material-ui";
-            version = "0.16.6";
-            src = pkgs.fetchPypi {
-              pname = "panel_material_ui";
-              inherit version;
-              format = "wheel";
-              dist = "py3";
-              python = "py3";
-              hash = "sha256-doTIK7iayFNrZy2h+eNQNpMcR+9TXFDwc2T6RBJpU3E=";
-            };
-            format = "wheel";
-            propagatedBuildInputs = with self; [
-              bokeh
-              packaging
-            ];
-            # panel-material-ui imports panel, but depending on it here would
-            # create a cycle. Panel provides it at runtime instead.
-            pythonImportsCheck = [ ];
-            pythonRemoveDeps = [ "panel" ];
-          })
-        ];
-      });
-    };
-  };
+  python = pkgs.python314;
   disablePytest = pypkg: builtins.trace
     "Building ${pypkg.name} without tests against my better judgement"
     pypkg.overridePythonAttrs {

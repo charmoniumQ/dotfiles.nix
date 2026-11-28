@@ -39,14 +39,14 @@
       tooltip-format = "<tt><small>{calendar}</small></tt>";
     };
     cpu = {
-      format = "{usage}% ";
+      format = "{usage}% {avg_frequency}GHz ";
     };
     memory = {
       format = "{}% ";
     };
     temperature = {
       # thermal-zone = 2;
-      # hwmon-path = "/sys/class/hwmon/hwmon2/temp1_input";
+      hwmon-path = "/sys/devices/platform/coretemp.0/hwmon/hwmon6/temp1_input";
       critical-threshold = 80;
       format-critical = "{temperatureC}°C {icon}";
       format = "{temperatureC}°C {icon}";
